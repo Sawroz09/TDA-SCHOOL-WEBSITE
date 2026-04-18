@@ -1,0 +1,2978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="shortcut icon" href="logo.jpg">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dreamland">
+<link rel="apple-touch-icon" href="logo.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanahun Dreamland Academy — Nursery to Grade 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g900: #052e16;
+  --g800: #14532d;
+  --g700: #15803d;
+  --g600: #16a34a;
+  --g500: #22c55e;
+  --g400: #4ade80;
+  --g300: #86efac;
+  --g200: #bbf7d0;
+  --g100: #dcfce7;
+  --g50:  #f0fdf4;
+  --amber: #d97706;
+  --amber-l: #fef3c7;
+  --cream: #fafaf7;
+  --white: #ffffff;
+  --dark: #0a1a0f;
+  --mid:  #2d4a35;
+  --muted: #5a7a62;
+  --border: #d1f0d8;
+  --shadow-sm: 0 2px 12px rgba(5,46,22,0.08);
+  --shadow: 0 6px 30px rgba(5,46,22,0.12);
+  --shadow-lg: 0 16px 60px rgba(5,46,22,0.18);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+
+/* ── CUSTOM CURSOR ── */
+*{cursor:none;}
+#cursor{position:fixed;width:12px;height:12px;background:var(--g600);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--g400);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;opacity:.6;}
+
+/* ── FLOATING LEAVES ── */
+.leaf{position:fixed;pointer-events:none;z-index:1;opacity:.18;animation:floatLeaf linear infinite;}
+@keyframes floatLeaf{0%{transform:translateY(100vh) rotate(0deg);}100%{transform:translateY(-120px) rotate(360deg);}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(250,250,247,.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:var(--shadow);}
+.nav-wrap{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px;}
+
+/* LOGO */
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo-mark{
+  position:relative;width:50px;height:50px;
+  background:linear-gradient(135deg,var(--g800),var(--g600));
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(22,163,74,.35);
+  overflow:hidden;
+}
+.logo-mark img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* or cover */
+  position: relative;
+  z-index: 1; /* keeps image above ::before overlay */
+}
+.logo-mark::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.25),transparent 60%);
+}
+.logo-leaf{font-size:24px;position:relative;z-index:1;}
+.logo-text-wrap{line-height:1;}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--g800);letter-spacing:.2px;}
+.logo-tagline{font-size:9.5px;color:var(--g600);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-top:2px;}
+
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none;}
+.nav-links>li>a{
+  text-decoration:none;color:var(--mid);font-size:13.5px;font-weight:500;
+  padding:.45rem .8rem;border-radius:var(--radius-sm);display:block;
+  transition:color .2s,background .2s;
+}
+.nav-links>li>a:hover,.nav-links>li>a.active{color:var(--g700);background:var(--g100);}
+
+.dropdown{position:relative;}
+.dropdown>a{display:flex;align-items:center;gap:4px;}
+.caret{font-size:9px;transition:transform .2s;}
+.dropdown:hover .caret{transform:rotate(180deg);}
+.dropdown-menu{
+  display:none;position:absolute;top:calc(100%+10px);left:50%;transform:translateX(-50%);
+  background:white;border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);min-width:200px;overflow:hidden;z-index:300;
+  animation:dropIn .2s ease;
+}
+@keyframes dropIn{from{opacity:0;transform:translateX(-50%) translateY(-8px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.dropdown:hover .dropdown-menu{display:block;}
+.dropdown-menu a{
+  display:flex;align-items:center;gap:10px;padding:.8rem 1.25rem;
+  color:var(--mid);font-size:13px;text-decoration:none;font-weight:500;
+  border-bottom:1px solid var(--g50);transition:background .15s,color .15s;
+}
+.dropdown-menu a:last-child{border-bottom:none;}
+.dropdown-menu a:hover{background:var(--g50);color:var(--g700);}
+.dropdown-menu a .icon{width:28px;height:28px;border-radius:8px;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+
+.nav-cta{
+  background:linear-gradient(135deg,var(--g700),var(--g600)) !important;
+  color:white !important;font-weight:600 !important;
+  box-shadow:0 4px 16px rgba(22,163,74,.3);
+  transition:transform .2s,box-shadow .2s !important;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(22,163,74,.4) !important;background:var(--g700) !important;}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;padding:8px;background:transparent;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--g700);border-radius:2px;transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-menu{
+  display:none;position:fixed;top:72px;left:0;right:0;bottom:0;
+  background:white;z-index:999;overflow-y:auto;padding:1.25rem 1.5rem;
+}
+.mobile-menu.open{display:block;}
+.mobile-menu a{display:block;padding:.9rem .75rem;font-size:15px;font-weight:500;color:var(--mid);border-bottom:1px solid var(--g50);text-decoration:none;transition:color .2s;}
+.mobile-menu a:hover{color:var(--g700);}
+.mob-sec{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--g600);font-weight:700;padding:1.1rem .75rem .4rem;}
+.mob-cta{background:linear-gradient(135deg,var(--g700),var(--g600));color:white !important;border-radius:var(--radius);text-align:center;margin:1.25rem 0;border:none;display:block;padding:1rem;font-size:15px;font-weight:700;text-decoration:none;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  background:linear-gradient(160deg,var(--g900) 0%,var(--g800) 45%,#1a5e35 100%);
+  position:relative;overflow:hidden;padding-top:72px;
+}
+.hero-pattern{
+  position:absolute;inset:0;opacity:.04;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.glow1{width:600px;height:600px;background:var(--g600);opacity:.15;top:-200px;right:-100px;}
+.glow2{width:400px;height:400px;background:var(--g400);opacity:.08;bottom:-100px;left:-100px;}
+.glow3{width:300px;height:300px;background:#a8e6c0;opacity:.06;top:50%;right:20%;}
+
+.hero-inner{
+  max-width:1300px;margin:0 auto;padding:5rem 2rem 4rem;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:center;position:relative;z-index:2;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.25);
+  color:var(--g300);padding:7px 18px;border-radius:100px;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.75rem;
+  animation:fadeSlideUp .8s .1s both;
+}
+.hero-pill::before{content:'🌿';font-size:13px;}
+
+.hero h1{
+  font-size:clamp(2.6rem,5vw,4rem);color:white;line-height:1.1;
+  margin-bottom:1.5rem;animation:fadeSlideUp .8s .2s both;
+}
+.hero h1 em{color:var(--g400);font-style:normal;}
+.hero h1 .underline-green{
+  position:relative;display:inline-block;
+}
+.hero h1 .underline-green::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--g500),var(--g300));border-radius:2px;
+}
+
+.hero-desc{color:rgba(255,255,255,.68);font-size:1.05rem;line-height:1.8;margin-bottom:2.25rem;animation:fadeSlideUp .8s .3s both;max-width:520px;}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeSlideUp .8s .4s both;}
+.btn-hero-primary{
+  background:linear-gradient(135deg,var(--g500),var(--g400));color:var(--g900);
+  font-weight:700;font-size:14.5px;padding:.9rem 2rem;border-radius:var(--radius-sm);
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 6px 24px rgba(74,222,128,.3);transition:transform .2s,box-shadow .2s;
+}
+.btn-hero-primary:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(74,222,128,.4);}
+.btn-hero-ghost{
+  border:1.5px solid rgba(255,255,255,.3);color:white;font-weight:500;font-size:14.5px;
+  padding:.9rem 1.75rem;border-radius:var(--radius-sm);text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s;
+}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.55);}
+
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;animation:fadeSlideUp .8s .5s both;flex-wrap:wrap;}
+.hstat{}
+.hstat-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--g400);line-height:1;}
+.hstat-label{font-size:11px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:.5px;margin-top:4px;}
+
+/* Hero visual card */
+.hero-visual{animation:fadeSlideUp .8s .3s both;}
+.hero-card-main{
+  background:rgba(255,255,255,.07);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.13);border-radius:var(--radius-xl);
+  padding:2.5rem;position:relative;overflow:hidden;
+}
+.hero-card-main::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,222,128,.15),transparent 70%);
+}
+.hc-title{color:var(--g300);font-size:.95rem;font-weight:600;margin-bottom:1.75rem;display:flex;align-items:center;gap:8px;}
+.hc-title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0;}
+.grade-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1.75rem;}
+.grade-chip{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:.8rem .5rem;text-align:center;
+  transition:background .2s,transform .2s;
+}
+.grade-chip:hover{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.3);transform:scale(1.04);}
+.grade-chip .grade-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--g400);}
+.grade-chip .grade-name{font-size:10px;color:rgba(255,255,255,.55);font-weight:500;margin-top:2px;}
+.hc-footer{
+  background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);
+  border-radius:14px;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:12px;
+}
+.hc-footer-icon{font-size:1.5rem;}
+.hc-footer p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.5;}
+.hc-footer strong{color:var(--g300);}
+
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--g700);padding:.8rem 0;overflow:hidden;}
+.marquee-inner{display:flex;gap:3rem;animation:marquee 28s linear infinite;white-space:nowrap;}
+.marquee-item{display:flex;align-items:center;gap:10px;color:white;font-size:13px;font-weight:500;opacity:.85;flex-shrink:0;}
+.marquee-dot{width:5px;height:5px;border-radius:50%;background:var(--g300);}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SECTION COMMONS ── */
+section{padding:6rem 2rem;}
+.wrap{max-width:1300px;margin:0 auto;}
+.sec-eye{display:block;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--g600);font-weight:700;margin-bottom:.65rem;}
+.sec-title{font-size:clamp(2rem,3.5vw,2.8rem);color:var(--g900);margin-bottom:.75rem;line-height:1.15;}
+.sec-sub{color:var(--muted);font-size:1rem;line-height:1.75;max-width:520px;}
+.sec-rule{width:52px;height:3.5px;background:linear-gradient(90deg,var(--g600),var(--g400));border-radius:2px;margin:.9rem 0 1.1rem;}
+.sec-header{margin-bottom:3.5rem;}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.reveal.on{opacity:1;transform:none;}
+.reveal-d1{transition-delay:.1s;}
+.reveal-d2{transition-delay:.2s;}
+.reveal-d3{transition-delay:.3s;}
+
+/* ── ABOUT ── */
+#about{background:white;}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;}
+.about-visual{position:relative;}
+.about-card-bg{
+  background:linear-gradient(140deg,var(--g800),var(--g600));
+  border-radius:var(--radius-xl);aspect-ratio:3/4;max-height:520px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;box-shadow:var(--shadow-lg);
+}
+.about-card-bg::after{
+  content:'';position:absolute;bottom:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.1);
+}
+.about-card-bg::before{
+  content:'';position:absolute;top:-30px;left:-30px;
+  width:150px;height:150px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.08);
+}
+.about-center{text-align:center;color:white;position:relative;z-index:1;padding:2rem;}
+.about-icon{font-size:5rem;display:block;margin-bottom:1rem;filter:drop-shadow(0 4px 16px rgba(0,0,0,.3));}
+.about-center h3{font-size:1.5rem;color:var(--g300);margin-bottom:.5rem;}
+.about-center p{opacity:.65;font-size:.9rem;}
+.about-badge-float{
+  position:absolute;bottom:-18px;right:-18px;
+  background:var(--amber);color:white;border-radius:var(--radius);
+  padding:1rem 1.25rem;box-shadow:var(--shadow);
+  font-size:12.5px;font-weight:700;line-height:1.4;
+}
+.about-badge-float span{display:block;font-size:1.4rem;font-weight:700;font-family:'Cormorant Garamond',serif;}
+.about-content{}
+.about-desc{color:var(--mid);font-size:1rem;line-height:1.85;margin-bottom:1.25rem;}
+.value-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+.vcard{
+  border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;
+  background:var(--g50);transition:border-color .2s,box-shadow .2s,transform .2s;
+  border-left:3px solid var(--g500);
+}
+.vcard:hover{border-color:var(--g400);box-shadow:var(--shadow-sm);transform:translateY(-2px);}
+.vcard-icon{font-size:1.5rem;margin-bottom:.5rem;}
+.vcard h4{font-size:.9rem;color:var(--g800);margin-bottom:.3rem;}
+.vcard p{font-size:12.5px;color:var(--muted);line-height:1.55;}
+
+/* ── GRADES ── */
+#grades{background:var(--g50);}
+.grades-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.25rem;}
+.grade-card{
+  background:white;border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;
+  cursor:none;
+}
+.grade-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--g700),var(--g500));
+  opacity:0;transition:opacity .3s;z-index:0;
+}
+.grade-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--g400);}
+.grade-card:hover::before{opacity:1;}
+.grade-card:hover *{color:white !important;position:relative;z-index:1;}
+.grade-card:hover .gc-icon{background:rgba(255,255,255,.15);}
+.gc-icon{
+  width:52px;height:52px;border-radius:14px;background:var(--g100);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  margin:0 auto 1rem;transition:background .3s;position:relative;z-index:1;
+}
+.gc-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--g700);position:relative;z-index:1;}
+.gc-label{font-size:12px;color:var(--muted);font-weight:500;margin-top:4px;position:relative;z-index:1;}
+.gc-age{font-size:11px;color:var(--g400);background:var(--g100);padding:3px 10px;border-radius:100px;display:inline-block;margin-top:.5rem;position:relative;z-index:1;transition:background .3s;}
+.grade-card:hover .gc-age{background:rgba(255,255,255,.2);}
+
+/* ── ADMISSION FORM ── */
+#admission{background:white;}
+.adm-layout{display:grid;grid-template-columns:1fr 1.35fr;gap:4rem;align-items:start;}
+.adm-info-panel{}
+.steps-list{margin-top:2rem;}
+.step-item{display:flex;gap:1.25rem;margin-bottom:1.75rem;align-items:flex-start;}
+.step-num{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--g700),var(--g500));
+  color:white;font-weight:700;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(22,163,74,.3);
+}
+.step-body h4{font-size:.95rem;color:var(--g800);margin-bottom:.25rem;}
+.step-body p{font-size:13px;color:var(--muted);line-height:1.6;}
+.adm-docs{
+  background:var(--g50);border-radius:var(--radius);padding:1.5rem;
+  border:1px solid var(--border);margin-top:1.5rem;
+}
+.adm-docs h4{font-size:.9rem;color:var(--g800);margin-bottom:.75rem;}
+.doc-tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;
+  background:var(--g100);color:var(--g700);padding:5px 12px;
+  border-radius:100px;margin:3px;font-weight:500;
+}
+
+/* FORM */
+.form-card{
+  background:var(--white);border-radius:var(--radius-xl);
+  box-shadow:0 20px 80px rgba(5,46,22,.12);
+  border:1px solid var(--border);overflow:hidden;position:sticky;top:90px;
+}
+.form-header{
+  background:linear-gradient(135deg,var(--g800),var(--g600));
+  padding:2rem 2.5rem;color:white;position:relative;overflow:hidden;
+}
+.form-header::after{
+  content:'🌿';position:absolute;right:-10px;bottom:-20px;font-size:8rem;opacity:.07;
+}
+.form-header h3{font-size:1.5rem;margin-bottom:.3rem;}
+.form-header p{font-size:13px;opacity:.75;}
+.form-body{padding:2.5rem;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fg{margin-bottom:1.15rem;}
+.fg label{
+  display:block;font-size:12.5px;font-weight:700;color:var(--mid);
+  margin-bottom:.4rem;letter-spacing:.3px;
+}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--dark);background:var(--g50);outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--g500);box-shadow:0 0 0 3px rgba(34,197,94,.12);
+  background:white;
+}
+.fg textarea{resize:vertical;min-height:90px;}
+.fg select{-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2316a34a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-color:var(--g50);padding-right:2.5rem;}
+.fg input::placeholder,.fg textarea::placeholder{color:#a0a0a0;}
+
+.btn-submit-form{
+  width:100%;background:linear-gradient(135deg,var(--g700),var(--g600));
+  color:white;border:none;padding:1.05rem;font-size:15px;font-weight:700;
+  font-family:'Plus Jakarta Sans',sans-serif;border-radius:var(--radius-sm);cursor:none;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 6px 24px rgba(22,163,74,.3);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:.5rem;
+}
+.btn-submit-form:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(22,163,74,.4);}
+.btn-submit-form:disabled{opacity:.7;transform:none;}
+
+.form-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:.85rem;display:flex;align-items:center;justify-content:center;gap:5px;}
+
+/* Success state */
+.success-state{
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem 2rem;text-align:center;
+}
+.success-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--g500),var(--g400));
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+  margin-bottom:1.5rem;box-shadow:0 8px 24px rgba(74,222,128,.4);
+  animation:popIn .5s ease;
+}
+@keyframes popIn{from{transform:scale(0);}to{transform:scale(1);}}
+.success-state h3{font-size:1.6rem;color:var(--g800);margin-bottom:.75rem;}
+.success-state p{color:var(--muted);line-height:1.7;font-size:14px;}
+
+/* ── GALLERY ── */
+#gallery{background:var(--g50);}
+.gallery-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.g-tab{
+  padding:.5rem 1.25rem;border-radius:100px;font-size:13px;font-weight:600;
+  cursor:none;border:1.5px solid var(--border);background:white;
+  color:var(--mid);transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;
+}
+.g-tab.active{background:var(--g700);color:white;border-color:var(--g700);box-shadow:0 4px 14px rgba(21,128,61,.3);}
+.g-tab:hover:not(.active){border-color:var(--g500);color:var(--g600);}
+.gallery-masonry{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+.g-item{
+  border-radius:var(--radius);overflow:hidden;position:relative;
+  cursor:none;transition:transform .3s;
+}
+.g-item:nth-child(3n){grid-row:span 2;}
+.g-item:hover{transform:scale(1.02);}
+.g-item:hover .g-overlay{opacity:1;}
+.g-bg{
+  width:100%;height:100%;min-height:180px;
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+  position:relative;
+}
+.g-school{background:linear-gradient(135deg,#14532d,#16a34a);}
+.g-sports{background:linear-gradient(135deg,#065f46,#059669);}
+.g-events{background:linear-gradient(135deg,#164e63,#0891b2);}
+.g-labs{background:linear-gradient(135deg,#713f12,#d97706);}
+.g-arts{background:linear-gradient(135deg,#581c87,#9333ea);}
+.g-overlay{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(5,46,22,.85),transparent);
+  opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:1rem;
+  color:white;font-size:12.5px;font-weight:600;
+}
+
+/* ── BLOG ── */
+#blog{background:white;}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2rem;}
+.blog-card{
+  background:white;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  transition:transform .3s,box-shadow .3s;
+}
+.blog-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.bc-img{height:190px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;}
+.bc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.3),transparent);}
+.bc-body{padding:1.75rem;}
+.bc-tag{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;background:var(--g100);color:var(--g700);
+  padding:4px 12px;border-radius:100px;margin-bottom:.85rem;
+}
+.bc-body h3{font-size:1.1rem;color:var(--g900);margin-bottom:.65rem;line-height:1.4;}
+.bc-body p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:1.1rem;}
+.bc-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);}
+.bc-read{color:var(--g600);font-weight:700;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:4px;}
+.bc-read:hover{color:var(--g700);}
+
+/* ── NOTICES ── */
+#notices{background:var(--g50);}
+.notices-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;}
+.notice-card{
+  display:flex;gap:1.25rem;padding:1.4rem;border-radius:var(--radius);
+  border:1px solid var(--border);margin-bottom:1rem;background:white;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.notice-card:hover{border-color:var(--g400);box-shadow:var(--shadow-sm);transform:translateX(4px);}
+.ndate{
+  min-width:54px;background:linear-gradient(135deg,var(--g800),var(--g600));
+  color:white;border-radius:var(--radius-sm);padding:.6rem .4rem;
+  text-align:center;flex-shrink:0;line-height:1.2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.ndate .d{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;}
+.ndate .m{font-size:9.5px;letter-spacing:1px;opacity:.8;}
+.nbody h4{font-size:.92rem;color:var(--g900);margin-bottom:.3rem;font-weight:600;}
+.nbody p{font-size:12.5px;color:var(--muted);line-height:1.55;}
+.nbadge{font-size:10.5px;font-weight:700;padding:2px 10px;border-radius:100px;margin-bottom:.4rem;display:inline-block;}
+.nb-urgent{background:#fee2e2;color:#b91c1c;}
+.nb-info{background:var(--g100);color:var(--g700);}
+.nb-general{background:#dbeafe;color:#1d4ed8;}
+
+.sidebar-card{background:white;border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem;border:1px solid var(--border);}
+.sidebar-card h4{font-size:.95rem;color:var(--g800);font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--g200);}
+.ev-item{display:flex;gap:10px;margin-bottom:.9rem;font-size:13px;}
+.ev-dot{width:8px;height:8px;border-radius:50%;background:var(--g500);flex-shrink:0;margin-top:5px;}
+.ev-item p{color:var(--mid);line-height:1.5;}
+.ev-item strong{color:var(--g800);display:block;}
+.qlink{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--g600);text-decoration:none;font-weight:600;padding:.5rem 0;border-bottom:1px solid var(--g50);transition:color .2s;}
+.qlink:hover{color:var(--g800);}
+.qlink:last-child{border-bottom:none;}
+
+/* ── CONTACT ── */
+#contact{background:white;}
+.contact-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;}
+.cinfo-item{display:flex;gap:1rem;margin-bottom:2rem;align-items:flex-start;}
+.cicon{
+  width:48px;height:48px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--g700),var(--g500));
+  color:white;font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(22,163,74,.25);
+}
+.cinfo-item h4{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:.15rem;}
+.cinfo-item p{font-size:.97rem;color:var(--g800);font-weight:600;}
+.contact-form-card{
+  background:var(--g50);border-radius:var(--radius-lg);padding:2.5rem;
+  border:1px solid var(--border);
+
+}
+@media(max-width:768px){
+  .contact-form-card{
+    margin-left: -2rem;
+  }
+}
+.contact-form-card h3{font-size:1.4rem;color:var(--g900);margin-bottom:1.75rem;}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+.cfbtn{
+  width:100%;background:linear-gradient(135deg,var(--g700),var(--g600));
+  color:white;border:none;padding:1rem;font-size:14.5px;font-weight:700;
+  font-family:'Plus Jakarta Sans',sans-serif;border-radius:var(--radius-sm);
+  cursor:none;transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 16px rgba(22,163,74,.3);margin-top:.25rem;
+}
+.cfbtn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,163,74,.4);}
+
+/* ── MAP ── */
+#map{background:var(--g50);padding:0;}
+.map-header-bar{
+  background:linear-gradient(135deg,var(--g800),var(--g700));
+  padding:3rem 2rem;text-align:center;
+}
+.map-header-bar h2{color:white;font-size:2rem;margin-bottom:.35rem;}
+.map-header-bar p{color:rgba(255,255,255,.65);font-size:.9rem;}
+.map-pin-label{
+  position:absolute;top:16px;left:50%;transform:translateX(-50%);
+  background:var(--g700);color:white;padding:8px 20px;border-radius:100px;
+  font-size:13.5px;font-weight:600;z-index:10;white-space:nowrap;
+  box-shadow:var(--shadow);
+}
+.map-rel{position:relative;}
+#map-frame{width:100%;height:440px;border:none;display:block;}
+
+/* ── FOOTER ── */
+footer{background:var(--g900);color:rgba(255,255,255,.7);padding:5rem 2rem 2.5rem;}
+.foot-inner{max-width:1300px;margin:0 auto;}
+.foot-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3.5rem;margin-bottom:3.5rem;}
+.foot-about p{font-size:13px;line-height:1.8;margin:1.1rem 0 1.75rem;}
+.foot-social{display:flex;gap:10px;}
+.fsoc{
+  width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+  color:rgba(255,255,255,.65);text-decoration:none;border:1px solid rgba(255,255,255,.1);
+  transition:background .2s,color .2s;cursor:none;
+}
+.fsoc:hover{background:var(--g600);color:white;}
+.foot-col h5{color:var(--g300);font-size:13.5px;font-weight:700;margin-bottom:1.25rem;font-family:'Cormorant Garamond',serif;font-size:1rem;}
+.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:.6rem;transition:color .2s;}
+.foot-col a:hover{color:var(--g300);}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  font-size:12.5px;color:rgba(255,255,255,.35);
+}
+.foot-logo-name{font-family:'Cormorant Garamond',serif;color:white;font-size:1.1rem;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;gap:3rem;}
+  .hero-card-main{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .adm-layout{grid-template-columns:1fr;}
+  .form-card{position:static;}
+  .notices-layout{grid-template-columns:1fr;}
+  .contact-layout{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  section{padding:4rem 1.25rem;}
+  .form-row-2,.cf-row{grid-template-columns:1fr;}
+  .grade-chips{grid-template-columns:repeat(3,1fr);}
+  .value-row{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.5rem;}
+  .hero h1{font-size:2.4rem;}
+  .blog-grid{grid-template-columns:1fr;}
+  .form-body{padding:1.5rem;}
+  .grades-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+}
+
+/* ── SHOPS ── */
+#shops { padding: 80px 0; background: var(--bg-alt, #f8f9fb); }
+
+.shops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.shop-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.shop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.13);
+}
+
+.shop-img-wrap { position: relative; height: 220px; overflow: hidden; }
+.shop-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.shop-card:hover .shop-img { transform: scale(1.05); }
+.shop-img-fallback {
+  width: 100%; height: 100%; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 64px; background: #f0f4ff;
+}
+
+.shop-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: #1a73e8; color: #fff;
+  font-size: 12px; font-weight: 600;
+  padding: 4px 12px; border-radius: 20px;
+  letter-spacing: 0.4px;
+}
+.shop-badge--dress { background: #e8560a; }
+
+.shop-body { padding: 24px; }
+.shop-name { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; color: var(--heading-color, #1a1a2e); }
+.shop-desc { font-size: 0.9rem; color: #666; line-height: 1.6; margin: 0 0 18px; }
+
+.shop-info { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.shop-info li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.9rem; color: #444;
+}
+.shop-info li svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; color: #1a73e8; }
+
+/* ── SHOPS RESPONSIVE ── */
+@media (max-width: 768px) {
+  #shops { padding: 50px 0; }
+
+  .shops-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .shop-img-wrap { height: 180px; }
+
+  .shop-body { padding: 18px; }
+
+  .shop-name { font-size: 1.1rem; }
+
+  .shop-desc { font-size: 0.85rem; margin-bottom: 14px; }
+
+  .shop-info li { font-size: 0.85rem; }
+}
+
+@media (max-width: 480px) {
+  #shops { padding: 36px 0; }
+
+  .shops-grid { gap: 16px; }
+
+  .shop-img-wrap { height: 160px; }
+
+  .shop-badge { font-size: 11px; padding: 3px 10px; top: 10px; left: 10px; }
+
+  .shop-body { padding: 14px; }
+
+  .shop-name { font-size: 1rem; }
+
+  .shop-desc { font-size: 0.82rem; }
+
+  .shop-info { gap: 8px; }
+
+  .shop-info li { font-size: 0.82rem; gap: 8px; }
+
+  .shop-info li svg { width: 15px; height: 15px; }
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px; /* ← this is the key line for mobile */
+}
+/* ── BLOG SECTION ── */
+#blog {
+  padding: 90px 0;
+  background: #f7f8fc;
+  position: relative;
+  overflow: hidden;
+}
+#blog::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1a6b3c, #4caf7d, #1a6b3c);
+}
+
+/* ── SLIDER WRAPPER ── */
+.blog-slider-wrap {
+  position: relative;
+  margin-top: 52px;
+}
+
+/* ── SLIDER TRACK ── */
+.blog-grid {
+  display: flex;
+  gap: 28px;
+  transition: transform 0.45s cubic-bezier(.22,.68,0,1.2);
+  will-change: transform;
+}
+
+/* ── BLOG CARD ── */
+.blog-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.05);
+  flex: 0 0 calc(33.333% - 19px);
+  min-width: calc(33.333% - 19px);
+}
+.blog-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.13);
+}
+
+/* ── CARD IMAGE ── */
+.bc-img-wrap {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background: #eef2f7;
+  position: relative;
+  flex-shrink: 0;
+}
+.bc-img-real {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(.22,.68,0,1.2);
+}
+.blog-card:hover .bc-img-real { transform: scale(1.08); }
+.bc-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.35) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.blog-card:hover .bc-img-wrap::after { opacity: 1; }
+.bc-img-error {
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* ── CARD BODY ── */
+.bc-body {
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+.bc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 13px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  width: fit-content;
+}
+.bc-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+.bc-body h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.45;
+  color: #0f1f2e;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+}
+.blog-card:hover .bc-body h3 { color: #1a6b3c; }
+.bc-body p {
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin: 0;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 14px;
+  margin-top: 4px;
+}
+.bc-meta span::before { content: '📅'; font-size: 11px; margin-right: 4px; }
+.bc-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1a6b3c;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s;
+  white-space: nowrap;
+}
+.bc-read::after { content: '→'; transition: transform 0.2s ease; }
+.bc-read:hover { color: #145c30; gap: 8px; }
+.bc-read:hover::after { transform: translateX(3px); }
+.bc-read--disabled { color: #cbd5e1; font-size: 0.78rem; cursor: default; pointer-events: none; }
+.bc-index {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(4px);
+  color: #1a6b3c;
+  font-size: 11px;
+  font-weight: 800;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  z-index: 2;
+}
+
+/* ── SLIDER ARROWS ── */
+.blog-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  color: #1a6b3c;
+}
+.blog-arrow:hover {
+  background: #1a6b3c;
+  border-color: #1a6b3c;
+  color: #fff;
+  transform: translateY(-50%) scale(1.08);
+}
+.blog-arrow svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.blog-arrow--prev { left: -22px; }
+.blog-arrow--next { right: -22px; }
+.blog-arrow:disabled { opacity: 0.3; pointer-events: none; }
+
+/* ── DOTS ── */
+.blog-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+.blog-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, width 0.3s;
+  padding: 0;
+}
+.blog-dot.active {
+  background: #1a6b3c;
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ── SAFETY NET ── */
+#blog-grid .blog-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .blog-card { flex: 0 0 calc(50% - 14px); min-width: calc(50% - 14px); }
+}
+@media (max-width: 768px) {
+  #blog { padding: 60px 0; }
+  .blog-slider-wrap { margin-top: 36px; }
+  .blog-card { flex: 0 0 calc(100% - 0px); min-width: 100%; }
+  .blog-arrow--prev { left: -10px; }
+  .blog-arrow--next { right: -10px; }
+  .bc-img-wrap { height: 190px; }
+  .bc-body { padding: 18px 16px 16px; }
+}
+@media (max-width: 480px) {
+  #blog { padding: 44px 0; }
+  .bc-img-wrap { height: 165px; }
+  .bc-body h3 { font-size: 0.95rem; }
+  .bc-body p { font-size: 0.83rem; }
+  .blog-arrow { width: 38px; height: 38px; }
+}
+
+
+.cf-err {
+  color: #e53e3e;
+  font-size: 0.78rem;
+  margin-top: 4px;
+  display: block;
+  min-height: 16px;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  outline: none;
+  border-color: #1a6b3c;
+  box-shadow: 0 0 0 3px rgba(26,107,60,0.12);
+}
+
+
+
+
+</style>
+</head>
+<!-- ═══ FLOATING ACTION BUTTONS ═══ -->
+<div id="fab-wrap">
+  <a id="fab-wa" href="https://wa.me/9779765940223?text=Hello%20Tanahun%20Dreamland%20Academy%2C%20I%20would%20like%20to%20inquire%20about%20admission." target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a id="fab-call" href="tel:+9779765940223" aria-label="Call">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </a>
+</div>
+
+<style>
+#fab-wrap{
+  position:fixed;bottom:28px;right:24px;
+  display:flex;flex-direction:column;gap:12px;
+  z-index:9990;
+}
+#fab-wa,#fab-call{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  box-shadow:0 4px 16px rgba(0,0,0,.22);
+  transition:transform .2s,box-shadow .2s;
+}
+#fab-wa{ background:#25d366;color:#fff; }
+#fab-call{ background:#1b5e20;color:#fff; }
+#fab-wa svg,#fab-call svg{ width:24px;height:24px; }
+#fab-wa:hover,#fab-call:hover{
+  transform:scale(1.12);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+
+/* pulse ring on WhatsApp */
+#fab-wa::before{
+  content:'';position:absolute;
+  width:52px;height:52px;border-radius:50%;
+  background:#25d366;opacity:.4;
+  animation:fabPulse 2s ease-out infinite;
+}
+@keyframes fabPulse{
+  0%{transform:scale(1);opacity:.4;}
+  100%{transform:scale(1.8);opacity:0;}
+}
+
+/* labels on hover — desktop only */
+@media(min-width:600px){
+  #fab-wa::after,#fab-call::after{
+    content:attr(aria-label);
+    position:absolute;right:62px;
+    background:rgba(0,0,0,.72);color:#fff;
+    font-size:12px;font-weight:600;
+    padding:5px 10px;border-radius:6px;
+    white-space:nowrap;opacity:0;pointer-events:none;
+    transition:opacity .2s;font-family:'Plus Jakarta Sans',sans-serif;
+  }
+  #fab-wa:hover::after,#fab-call:hover::after{ opacity:1; }
+}
+
+@media(max-width:480px){
+  #fab-wrap{ bottom:20px;right:16px;gap:10px; }
+  #fab-wa,#fab-call{ width:46px;height:46px; }
+  #fab-wa svg,#fab-call svg{ width:20px;height:20px; }
+}
+</style>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Floating leaves -->
+<div class="leaf" style="left:10%;font-size:18px;animation-duration:18s;animation-delay:0s;">🍃</div>
+<div class="leaf" style="left:30%;font-size:12px;animation-duration:22s;animation-delay:-5s;">🌿</div>
+<div class="leaf" style="left:65%;font-size:16px;animation-duration:20s;animation-delay:-10s;">🍀</div>
+<div class="leaf" style="left:85%;font-size:10px;animation-duration:25s;animation-delay:-3s;">🍃</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <div class="nav-wrap">
+    <a href="#home" class="logo">
+     <div class="logo-mark">
+    <img src="logo.jpg" alt="logo" class="logo-img">
+</div>
+      <div class="logo-text-wrap">
+        <div class="logo-name">Tanahun Dreamland Academy</div>
+        <div class="logo-tagline"> · Nursery – Grade 7</div>
+      </div>
+    </a>
+    <ul class="nav-links" id="nl">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#grades">Grades</a></li>
+      <li><a href="#admission">Admission</a></li>
+      <li class="dropdown">
+        <a href="#gallery">Gallery <span class="caret">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="#gallery" onclick="fg('school')"><span class="icon">🏫</span>school</a>
+          <a href="#gallery" onclick="fg('sports')"><span class="icon">⚽</span>Sports</a>
+          <a href="#gallery" onclick="fg('events')"><span class="icon">🎉</span>Events</a>
+          <a href="#gallery" onclick="fg('labs')"><span class="icon">🔬</span>Laboratories</a>
+          <a href="#gallery" onclick="fg('arts')"><span class="icon">🎨</span>Arts & Culture</a>
+        </div>
+      </li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#shops">Shop</a></li>
+      <li><a href="#notices">Notices</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#map">Map</a></li>
+      <li><a href="#admission" class="nav-cta">Apply Now →</a></li>
+    </ul>
+    <button class="hamburger" id="hbg" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mmenu">
+  <a href="#home" onclick="cm()">🏠 Home</a>
+  <a href="#about" onclick="cm()">📖 About</a>
+  <a href="#grades" onclick="cm()">🎓 Grades</a>
+  <a href="#admission" onclick="cm()">📝 Admission</a>
+  <div class="mob-sec">Gallery</div>
+  <a href="#gallery" onclick="fg('school');cm()">  · school</a>
+  <a href="#gallery" onclick="fg('sports');cm()">  · Sports</a>
+  <a href="#gallery" onclick="fg('events');cm()">  · Events</a>
+  <a href="#gallery" onclick="fg('labs');cm()">  · Labs</a>
+  <a href="#gallery" onclick="fg('arts');cm()">  · Arts & Culture</a>
+  <a href="#blog" onclick="cm()">✍️ Blog</a>
+   <a href="#shops" onclick="cm()">🛒 Shops</a>
+
+  <a href="#notices" onclick="cm()">📢 Notices</a>
+  <a href="#contact" onclick="cm()">📬 Contact</a>
+  <a href="#map" onclick="cm()">📍 Map</a>
+  <a href="#admission" class="mob-cta" onclick="cm()">Apply for Admission →</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="home" class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow glow1"></div>
+  <div class="hero-glow glow2"></div>
+  <div class="hero-glow glow3"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill">Established 2063 B.S · Tanahun, Gandaki Province</div>
+      <h1>Where Young <em>Dreams</em> Take <span class="underline-green">Root</span> & Grow</h1>
+      <p class="hero-desc">Tanahun Dreamland Academy nurtures every child from Nursery through Grade 7 with a love of learning, joyful discovery, and holistic development in the heart of Nepal.</p>
+      <div class="hero-btns">
+        <a href="#admission" class="btn-hero-primary">Apply for Admission 🌱</a>
+        <a href="#grades" class="btn-hero-ghost">Explore Classes →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">200+</div><div class="hstat-label">Students Enrolled</div></div>
+        <div class="hstat"><div class="hstat-num">10+</div><div class="hstat-label">Dedicated Teachers</div></div>
+        <div class="hstat"><div class="hstat-num">98%</div><div class="hstat-label">Pass Rate</div></div>
+        <div class="hstat"><div class="hstat-num">10</div><div class="hstat-label">Years of Care</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hc-title">Classes We Offer — Nursery to Grade 7</div>
+        <div class="grade-chips">
+          <div class="grade-chip"><div class="grade-num">🌱</div><div class="grade-name">Nursery</div></div>
+          <div class="grade-chip"><div class="grade-num">🌷</div><div class="grade-name">LKG</div></div>
+          <div class="grade-chip"><div class="grade-num">🌸</div><div class="grade-name">UKG</div></div>
+          <div class="grade-chip"><div class="grade-num">1</div><div class="grade-name">Grade 1</div></div>
+          <div class="grade-chip"><div class="grade-num">2</div><div class="grade-name">Grade 2</div></div>
+          <div class="grade-chip"><div class="grade-num">3</div><div class="grade-name">Grade 3</div></div>
+          <div class="grade-chip"><div class="grade-num">4</div><div class="grade-name">Grade 4</div></div>
+          <div class="grade-chip"><div class="grade-num">5</div><div class="grade-name">Grade 5</div></div>
+          <div class="grade-chip"><div class="grade-num">6</div><div class="grade-name">Grade 6</div></div>
+          <div class="grade-chip"><div class="grade-num" style="grid-column:span 3;font-size:1rem;color:var(--g300);">🎓 Grade 7 — Final Year</div></div>
+        </div>
+        <div class="hc-footer">
+          <div class="hc-footer-icon">📋</div>
+          <p><strong>Admissions open for 2083 BS</strong><br>Applications accepted now — seats are limited</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner" id="marquee">
+    <span class="marquee-item"><span class="marquee-dot"></span> Loading...</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+       <div class="about-card-bg" style="position:relative; overflow:hidden;">
+  <img 
+    id="schoolImage"
+    src="" 
+    alt="Tanahun Dreamland Academy" 
+    style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"
+  >
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,46,22,0.88) 0%,rgba(5,46,22,0.25) 55%,transparent 100%);"></div>
+  <div style="position:absolute;bottom:2rem;left:2rem;right:2rem;z-index:2;">
+    <h3 style="color:white;font-size:1.3rem;margin-bottom:0.4rem;font-family:'Cormorant Garamond',serif;">Tanahun Dreamland Academy</h3>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;line-height:1.6;">Bandipur Road, Tanahun District<br>Gandaki Province, Nepal</p>
+  </div>
+</div>
+        <div class="about-badge-float">
+          <span>20+</span>Years of Nurturing Children
+        </div>
+      </div>
+      <div class="reveal reveal-d1">
+        <span class="sec-eye">Our Story</span>
+        <h2 class="sec-title">Rooted in Care,<br>Grown in Excellence</h2>
+        <div class="sec-rule"></div>
+        <p class="about-desc">Founded in 2005, Tanahun Dreamland Academy has been the most trusted school for young children in Gandaki Province. Our Nursery to Grade 7 program is designed around one belief — <em>every child is a unique seed, and our job is to help them bloom.</em></p>
+        <p class="about-desc" style="margin-top:.75rem;">We combine structured academic learning with play, creativity, Nepal's rich cultural values, and 21st-century skills to shape well-rounded, confident children ready for the future.</p>
+        <div class="value-row">
+          <div class="vcard"><div class="vcard-icon">🌱</div><h4>Child-Centered Learning</h4><p>Each lesson is tailored to how children naturally learn — through discovery, play and curiosity.</p></div>
+          <div class="vcard"><div class="vcard-icon">🤝</div><h4>Caring Environment</h4><p>A safe, nurturing school where every child feels seen, valued, and encouraged daily.</p></div>
+          <div class="vcard"><div class="vcard-icon">📚</div><h4>Holistic Curriculum</h4><p>Academics, arts, sports, and moral education woven together into every school day.</p></div>
+          <div class="vcard"><div class="vcard-icon">👨‍👩‍👧</div><h4>Family Partnership</h4><p>We actively involve parents as partners in their child's educational journey.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GRADES ═══ -->
+
+
+<section id="grades">
+  <div class="wrap">
+
+    <div class="sec-header reveal">
+      <span class="sec-eye">Programs Offered</span>
+      <h2 class="sec-title">Nursery Through Grade 7</h2>
+      <div class="sec-rule"></div>
+      <p class="sec-sub">Click on any class to explore subjects, teachers and class notes.</p>
+    </div>
+
+    <div id="gradesLoading" class="gs-loading">
+      <div class="gs-spinner"></div>
+      <span>Loading programs…</span>
+    </div>
+
+    <div id="gradesError" class="gs-error" style="display:none">
+      <strong>Could not load data.</strong>
+      Check your <code>SHEET_ID</code> and make sure the sheet is shared publicly (Anyone with the link → Viewer).
+    </div>
+
+    <div class="grades-grid" id="gradesGrid" style="display:none"></div>
+
+    <div class="grade-detail-panel" id="gradeDetailPanel">
+
+      <div class="gdp-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="gdp-icon" id="gdpIcon"></span>
+          <div>
+            <p class="gdp-name" id="gdpName"></p>
+            <p class="gdp-age"  id="gdpAge"></p>
+          </div>
+        </div>
+        <button class="gdp-close" onclick="closeGradePanel()" aria-label="Close">&#x2715;</button>
+      </div>
+
+      <div class="gdp-tabs">
+        <button class="gdp-tab gdp-tab--active" id="tabSubjects" onclick="switchTab('subjects')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          Subjects &amp; Teachers
+        </button>
+        <button class="gdp-tab" id="tabNotes" onclick="switchTab('notes')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Class Notes
+        </button>
+      </div>
+
+      <div class="gdp-pane" id="paneSubjects">
+        <div class="gdp-subjects" id="gdpSubjects"></div>
+      </div>
+
+      <div class="gdp-pane" id="paneNotes" style="display:none">
+        <p class="gdp-empty" id="notesEmpty" style="display:none">No notes uploaded for this class yet.</p>
+        <div class="gdp-notes-grid" id="gdpNotes"></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<style>
+/* Loading */
+.gs-loading {
+  display: flex; align-items: center; gap: 10px;
+  padding: 2rem 0; font-size: 14px; color: #777;
+}
+.gs-spinner {
+  width: 20px; height: 20px; flex-shrink: 0;
+  border: 2px solid #e8e8e8; border-top-color: #4a9e6b;
+  border-radius: 50%; animation: gsSpin .7s linear infinite;
+}
+@keyframes gsSpin { to { transform: rotate(360deg); } }
+
+/* Error */
+.gs-error {
+  padding: 1rem 1.25rem; margin-bottom: 1rem;
+  background: #fff5f5; border: 0.5px solid #fca5a5;
+  border-radius: 10px; font-size: 13px; color: #b91c1c;
+}
+.gs-error code { background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; }
+
+/* Panel */
+.grade-detail-panel {
+  border: 0.5px solid #d0d0d0; border-radius: 14px;
+  background: #fff; overflow: hidden;
+  max-height: 0; opacity: 0; pointer-events: none;
+  transition: max-height .45s ease, opacity .3s ease;
+  margin-top: 1rem;
+}
+.grade-detail-panel.open { max-height: 6000px; opacity: 1; pointer-events: auto; }
+
+/* Panel header */
+.gdp-header {
+  padding: .875rem 1.25rem;
+  border-bottom: 0.5px solid #e8e8e8;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: #f9f9f7;
+}
+.gdp-icon  { font-size: 22px; }
+.gdp-name  { font-size: 16px; font-weight: 600; color: #1a1a1a; margin: 0; }
+.gdp-age   { font-size: 12px; color: #888; margin: 2px 0 0; }
+.gdp-close {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 0.5px solid #d8d8d8; background: #fff;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #666; flex-shrink: 0; padding: 0;
+}
+.gdp-close:hover { background: #f0f0f0; }
+
+/* Tabs */
+.gdp-tabs {
+  display: flex; padding: 0 1.25rem;
+  border-bottom: 0.5px solid #e8e8e8;
+}
+.gdp-tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: .75rem 1rem; font-size: 13px; font-weight: 500;
+  color: #999; background: none; border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer; margin-bottom: -0.5px;
+  transition: color .2s, border-color .2s;
+}
+.gdp-tab:hover { color: #444; }
+.gdp-tab--active { color: #4a9e6b; border-bottom-color: #4a9e6b; }
+
+/* Pane */
+.gdp-pane { padding: 1rem 1.25rem; }
+.gdp-empty { font-size: 14px; color: #aaa; text-align: center; padding: 2rem; }
+
+/* Subjects grid */
+.gdp-subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.subj-card {
+  border: 0.5px solid #e8e8e8; border-radius: 10px;
+  background: #f9f9f7; padding: .75rem 1rem;
+}
+.subj-title {
+  font-size: 13px; font-weight: 600; color: #1a1a1a;
+  display: flex; align-items: center; gap: 7px;
+  margin: 0 0 .625rem; padding-bottom: .625rem;
+  border-bottom: 0.5px solid #ebebeb;
+}
+.subj-dot { width: 7px; height: 7px; border-radius: 50%; background: #4a9e6b; flex-shrink: 0; }
+
+/* Teacher card */
+.teacher-row { display: flex; gap: 10px; align-items: flex-start; }
+.teacher-avatar {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; overflow: hidden;
+}
+.teacher-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.teacher-name { font-size: 13px; font-weight: 600; color: #1a1a1a; margin: 0; }
+.teacher-meta {
+  display: flex; align-items: flex-start; gap: 5px;
+  font-size: 11px; color: #777; margin: 4px 0 0; line-height: 1.4;
+}
+.teacher-meta svg { flex-shrink: 0; margin-top: 1px; }
+
+/* Notes grid */
+.gdp-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+.note-card {
+  border: 0.5px solid #e8e8e8; border-radius: 10px;
+  background: #f9f9f7; padding: .875rem 1rem;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.note-badge {
+  display: inline-flex; width: fit-content;
+  font-size: 10px; font-weight: 600;
+  color: #27500a; background: #eaf3de;
+  padding: 2px 8px; border-radius: 20px;
+}
+.note-title {
+  font-size: 14px; font-weight: 600; color: #1a1a1a;
+  margin: 0; line-height: 1.4;
+}
+.note-desc { font-size: 12px; color: #777; line-height: 1.5; margin: 0; flex: 1; }
+.note-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600; color: #4a9e6b;
+  text-decoration: none; margin-top: 4px; width: fit-content;
+}
+.note-link:hover { color: #2d7a50; text-decoration: underline; }
+
+/* Avatar color variants */
+.av-teal   { background: #e1f5ee; color: #085041; }
+.av-blue   { background: #e6f1fb; color: #0c447c; }
+.av-purple { background: #eeedfe; color: #3c3489; }
+.av-pink   { background: #fbeaf0; color: #72243e; }
+.av-amber  { background: #faeeda; color: #633806; }
+.av-green  { background: #eaf3de; color: #27500a; }
+.av-coral  { background: #faece7; color: #712b13; }
+.av-gray   { background: #f1efe8; color: #444441; }
+
+/* Active grade card */
+.grade-card.gc-active { border: 2px solid #4a9e6b !important; background: #f3faf6 !important; }
+
+/* Mobile */
+@media (max-width: 520px) {
+  .gdp-subjects, .gdp-notes-grid { grid-template-columns: 1fr; }
+  .gdp-tab { padding: .625rem .5rem; font-size: 12px; }
+  .gdp-tab svg { display: none; }
+}
+
+.teacher-meta.meta-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #1b8f3a;
+  font-weight: 500;
+}
+
+.teacher-meta.meta-icon .icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #1b8f3a;
+}
+</style>
+
+<script>
+(function () {
+
+const SHEET_ID = '1ZDsX5ROby1GgKXWZer60Zc12eSrRXdKt-nE3am-g_OM';
+
+/* ── Grade Definitions ── */
+const GRADE_DEFS = [
+  { key:'N', icon:'🌱', num:'N', label:'Nursery', age:'Age 3–4' },
+  { key:'LKG', icon:'🌷', num:'LKG', label:'Lower Kindergarten', age:'Age 4–5' },
+  { key:'UKG', icon:'🌸', num:'UKG', label:'Upper Kindergarten', age:'Age 5–6' },
+  { key:'G1', icon:'✏️', num:'1', label:'Grade One', age:'Age 6–7' },
+  { key:'G2', icon:'📖', num:'2', label:'Grade Two', age:'Age 7–8' },
+  { key:'G3', icon:'🔢', num:'3', label:'Grade Three', age:'Age 8–9' },
+  { key:'G4', icon:'🌍', num:'4', label:'Grade Four', age:'Age 9–10' },
+  { key:'G5', icon:'🔬', num:'5', label:'Grade Five', age:'Age 10–11' },
+  { key:'G6', icon:'💡', num:'6', label:'Grade Six', age:'Age 11–12' },
+  { key:'G7', icon:'🎓', num:'7', label:'Grade Seven', age:'Age 12–14' },
+];
+
+let DB = { teachers: {}, subjects: {}, notes: {} };
+
+
+/* ── TAB SWITCH ── */
+window.switchTab = function(tab) {
+
+  const subjectsBtn = document.getElementById("tabSubjects");
+  const notesBtn = document.getElementById("tabNotes");
+
+  const subjectsPane = document.getElementById("paneSubjects");
+  const notesPane = document.getElementById("paneNotes");
+
+  if (tab === "subjects") {
+    subjectsBtn.classList.add("gdp-tab--active");
+    notesBtn.classList.remove("gdp-tab--active");
+
+    subjectsPane.style.display = "block";
+    notesPane.style.display = "none";
+  }
+
+  if (tab === "notes") {
+    notesBtn.classList.add("gdp-tab--active");
+    subjectsBtn.classList.remove("gdp-tab--active");
+
+    subjectsPane.style.display = "none";
+    notesPane.style.display = "block";
+  }
+};
+
+/* ── FIXED SHEET PARSER (INDEX BASED) ── */
+async function fetchSheet(tab) {
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${tab}`;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    const text = await res.text();
+
+    clearTimeout(timeout);
+
+    const json = JSON.parse(
+      text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1)
+    );
+
+    if (!json.table || !json.table.rows) return [];
+
+    return json.table.rows.map(r => {
+      const c = r.c || [];
+      return {
+        c0: c[0]?.v ? String(c[0].v).trim() : '',
+        c1: c[1]?.v ? String(c[1].v).trim() : '',
+        c2: c[2]?.v ? String(c[2].v).trim() : '',
+        c3: c[3]?.v ? String(c[3].v).trim() : '',
+        c4: c[4]?.v ? String(c[4].v).trim() : ''
+      };
+    });
+
+  } catch (e) {
+    console.error("❌ Sheet failed:", tab, e);
+    clearTimeout(timeout);
+    return []; // IMPORTANT → never freeze UI
+  }
+}
+
+
+/* ── LOAD DATA ── */
+async function loadData() {
+  document.getElementById('gradesLoading').style.display = 'flex';
+document.getElementById('gradesError').style.display = 'none';
+  try {
+    console.log("⏳ Loading started...");
+
+    const [teachers, subjects, notes] = await Promise.all([
+      fetchSheet('teachers'),
+      fetchSheet('subjects'),
+      fetchSheet('notes'),
+    ]);
+
+    console.log("✔ Teachers:", teachers.length);
+    console.log("✔ Subjects:", subjects.length);
+    console.log("✔ Notes:", notes.length);
+
+    DB.teachers = {};
+    DB.subjects = {};
+    DB.notes = {};
+
+   teachers.forEach(t => {
+  DB.teachers[t.c0] = {
+    id: t.c0,
+    name: t.c1,
+
+    address: t.c2 || '',
+    phone: t.c3 || '',
+    image: t.c4 || '',
+
+    color: t.c5 || 'gray',
+
+    initials: (t.c1 || '?')
+      .split(' ')
+      .map(w => w[0])
+      .join('')
+      .substring(0, 2)
+      .toUpperCase()
+  };
+});
+
+    subjects.forEach(s => {
+      if (!DB.subjects[s.c0]) DB.subjects[s.c0] = [];
+      DB.subjects[s.c0].push({
+        name: s.c1,
+        teacherId: s.c2
+      });
+    });
+
+  notes.forEach(n => {
+  if (!DB.notes[n.c0]) DB.notes[n.c0] = [];
+  DB.notes[n.c0].push({
+    subject: n.c1,
+    title: n.c2,
+    desc: n.c3,
+    link: n.c4   // ✅ Google Drive link
+  });
+});
+
+    renderGrid();
+    document.getElementById('gradesLoading').style.display = 'none';
+
+    console.log("✅ UI loaded");
+
+  } catch (e) {
+    console.error("❌ loadData crash:", e);
+
+    document.getElementById('gradesLoading').style.display = 'none';
+    document.getElementById('gradesError').style.display = 'block';
+  }
+}
+
+
+/* ── GRID ── */
+function renderGrid() {
+  const grid = document.getElementById('gradesGrid');
+
+  grid.style.display = "grid";   // ✅ IMPORTANT FIX
+  grid.innerHTML = '';
+
+  GRADE_DEFS.forEach(g => {
+    const el = document.createElement('div');
+    el.className = 'grade-card';
+
+    el.innerHTML = `
+      <div class="gc-icon">${g.icon}</div>
+      <div class="gc-num">${g.num}</div>
+      <div class="gc-label">${g.label}</div>
+      <div class="gc-age">${g.age}</div>
+    `;
+
+    el.onclick = () => openGradePanel(g.key);
+    grid.appendChild(el);
+  });
+}
+
+
+/* ── OPEN PANEL ── */
+window.openGradePanel = function(key, tab = "subjects") {
+  const g = GRADE_DEFS.find(x => x.key === key);
+
+  document.getElementById('gdpIcon').textContent = g.icon;
+  document.getElementById('gdpName').textContent = g.label;
+  document.getElementById('gdpAge').textContent = g.age;
+
+  renderSubjects(key);
+  renderNotes(key);
+
+  document.getElementById('gradeDetailPanel').classList.add('open');
+
+  // ✅ AUTO SWITCH TAB
+  switchTab(tab);
+};
+
+
+/* ── SUBJECTS ── */
+function renderSubjects(key) {
+  const el = document.getElementById('gdpSubjects');
+  el.innerHTML = '';
+
+  const list = DB.subjects[key] || [];
+
+  if (!list.length) {
+    el.innerHTML = "No subjects found";
+    return;
+  }
+
+  list.forEach(s => {
+  const t = DB.teachers[s.teacherId] || {};
+
+  el.innerHTML += `
+    <div class="subj-card">
+
+      <div class="subj-title">
+        <span class="subj-dot"></span>
+        ${s.name}
+      </div>
+
+      <div class="teacher-row">
+
+        <div class="teacher-avatar">
+          ${t.image
+            ? `<img src="${t.image}" alt="${t.name}">`
+            : `<div class="av-${t.color || 'gray'} teacher-avatar">${(t.initials || 'T')}</div>`
+          }
+        </div>
+
+        <div style="flex:1;min-width:0">
+
+          <p class="teacher-name">${t.name || 'Unknown'}</p>
+<div class="teacher-meta meta-icon">
+  <span class="icon">📍</span>
+  <span>${t.address || 'N/A'}</span>
+</div>
+
+<div class="teacher-meta meta-icon">
+  <span class="icon">📞</span>
+  <span>${t.phone || 'N/A'}</span>
+</div>
+
+        </div>
+      </div>
+
+    </div>
+  `;
+});
+}
+
+
+/* ── NOTES ── */
+function renderNotes(key) {
+  const el = document.getElementById('gdpNotes');
+  const empty = document.getElementById('notesEmpty');
+
+  el.innerHTML = '';
+
+  const list = DB.notes[key] || [];
+
+  if (!list.length) {
+    empty.style.display = "block";
+    return;
+  }
+
+  empty.style.display = "none";
+
+  list.forEach(n => {
+    el.innerHTML += `
+      <div class="note-card">
+
+        <span class="note-badge">${n.subject || "Subject"}</span>
+
+        <p class="note-title">${n.title}</p>
+
+        <p class="note-desc">${n.desc}</p>
+
+        <a class="note-link" href="${n.link}" target="_blank">
+          📂 Open Drive File
+        </a>
+
+      </div>
+    `;
+  });
+}
+
+window.openGradePanel = function(key, tab = "subjects") {
+  const g = GRADE_DEFS.find(x => x.key === key);
+
+  document.getElementById('gdpIcon').textContent = g.icon;
+  document.getElementById('gdpName').textContent = g.label;
+  document.getElementById('gdpAge').textContent = g.age;
+
+  renderSubjects(key);
+  renderNotes(key);
+
+  const panel = document.getElementById('gradeDetailPanel');
+  panel.classList.add('open');
+
+  // switch tab first
+  switchTab(tab);
+
+  // ✅ SCROLL TO OPEN PANEL
+  setTimeout(() => {
+    panel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 100);
+};
+loadData();
+
+})();
+</script>
+
+<!-- ═══ ADMISSION ═══ -->
+<section id="admission">
+  <div class="wrap">
+    <div class="adm-layout">
+      <div>
+        <div class="sec-header reveal">
+          <span class="sec-eye">Join Our Family</span>
+          <h2 class="sec-title">Apply for Admission</h2>
+          <div class="sec-rule"></div>
+          <p class="sec-sub">We welcome families who share our belief that childhood is a precious season of wonder, not just preparation for exams.</p>
+        </div>
+        <div class="steps-list reveal reveal-d1">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body"><h4>Fill the Online Form</h4><p>Complete the admission form on the right. All details are saved directly to our records. Takes under 3 minutes.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body"><h4>Receive Confirmation</h4><p>Our admissions team will contact you within 2 business days to confirm your application receipt.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body"><h4>Visit & Assessment</h4><p>A brief, child-friendly interaction session — we observe your child's curiosity and readiness, not test them!</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body"><h4>Welcome to Dreamland 🌿</h4><p>Complete enrollment, receive your welcome kit, meet your class teacher, and start your journey.</p></div>
+          </div>
+        </div>
+        <div class="adm-docs reveal reveal-d2">
+          <h4>📋 Documents Required</h4>
+
+          <span class="doc-tag">📄 Previous Report Card</span>
+          <span class="doc-tag">🪪 Guardian ID Copy</span>
+
+        </div>
+      </div>
+
+      <!-- FORM CARD — submits to Google Sheets via Google Apps Script -->
+      <div class="reveal reveal-d1">
+        <div class="form-card" id="formCard">
+          <div class="form-header">
+            <h3>Admission Form 2083 BS</h3>
+            <p>Nursery to Grade 7 · Tanahun Dreamland Academy</p>
+          </div>
+          <div class="form-body" id="formBody">
+            <form id="admForm" onsubmit="submitForm(event)">
+              <div class="form-row-2">
+                <div class="fg"><label>Student First Name *</label><input type="text" name="firstName" required placeholder="e.g. Aarav"></div>
+                <div class="fg"><label>Student Last Name *</label><input type="text" name="lastName" required placeholder="e.g. Sharma"></div>
+              </div>
+              <div class="form-row-2">
+                <div class="fg">
+                  <label>Applying for Class *</label>
+                  <select name="grade" required>
+                    <option value="">Select Grade</option>
+                    <option>Nursery</option><option>LKG</option><option>UKG</option>
+                    <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+                    <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+                    <option>Grade 7</option>
+                  </select>
+                </div>
+                <div class="fg"><label>Date of Birth *</label><input type="date" name="dob" required></div>
+              </div>
+              <div class="fg"><label>Guardian / Parent Name *</label><input type="text" name="guardian" required placeholder="Father/Mother/Guardian full name"></div>
+              <div class="form-row-2">
+                <div class="fg"><label>Phone Number *</label><input type="tel" name="phone" required placeholder="+977 98XXXXXXXX"></div>
+                <div class="fg"><label>Email Address</label><input type="email" name="email" placeholder="parent@email.com"></div>
+              </div>
+              <div class="fg"><label>Home Address *</label><input type="text" name="address" required placeholder="Village/Ward/District"></div>
+              <div class="fg">
+                <label>Previous School (if any)</label>
+                <input type="text" name="prevSchool" placeholder="Leave blank if first admission">
+              </div>
+              <div class="fg">
+                <label>Additional Information / Message</label>
+                <textarea name="message" placeholder="Any special needs, queries, or notes for us..."></textarea>
+              </div>
+              <button class="btn-submit-form" type="submit" id="submitBtn">
+                <span id="btnText">Submit Application 🌱</span>
+              </button>
+              <p class="form-note">🔒 Your data is saved securely to our official records. We'll reach out within 48 hours.</p>
+            </form>
+          </div>
+          <div class="success-state" id="successState">
+            <div class="success-icon">✓</div>
+            <h3>Application Submitted!</h3>
+            <p>Thank you for applying to Tanahun Dreamland Academy.<br>We've received your application and will contact you at your provided number within <strong>1–2 business days</strong>.<br><br>Welcome to the Dreamland family! 🌿</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SCHOOL SHOPS ═══ -->
+<section id="shops">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <span class="sec-eye">Official Suppliers</span>
+      <h2 class="sec-title">School Shops</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="shops-grid reveal reveal-d1">
+
+      <!-- Book Shop -->
+      <div class="shop-card">
+        <div class="shop-img-wrap">
+        <img src="images/bookshop.png" alt="Book Shop" class="shop-img" onerror="this.parentNode.innerHTML='<div class=shop-img-fallback>📚</div>'">
+          <span class="shop-badge">Books & Stationery</span>
+        </div>
+        <div class="shop-body">
+          <h3 class="shop-name">Gyan Pustak Bhandar</h3>
+          <p class="shop-desc">Official supplier of all textbooks, notebooks, stationery, and school materials for all classes.</p>
+          <ul class="shop-info">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+             Chhirkan Road, Tanahun — Near Bus Park
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +977-01-5555-101
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Sun–Fri: 7:00 AM – 6:00 PM
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Dress Shop -->
+      <div class="shop-card">
+        <div class="shop-img-wrap">
+          <img src="images/dress.jpg" alt="Dress Shop" class="shop-img" onerror="this.parentNode.innerHTML='<div class=shop-img-fallback>👕</div>'">
+          <span class="shop-badge shop-badge--dress">Uniform & Dress</span>
+        </div>
+        <div class="shop-body">
+          <h3 class="shop-name">Uniform House</h3>
+          <p class="shop-desc">Official provider of school uniforms, PE kits, ties, belts, and all dress code items for every class.</p>
+          <ul class="shop-info">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Jawalakhel, Lalitpur — Opposite Park
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +977-01-5555-202
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Sun–Fri: 8:00 AM – 7:00 PM
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <span class="sec-eye">school Life</span>
+      <h2 class="sec-title">Gallery</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="gallery-controls reveal" id="gctrls">
+      <button class="g-tab active" onclick="fg('all')">All</button>
+      <button class="g-tab" onclick="fg('school')">School</button>
+      <button class="g-tab" onclick="fg('sports')">Sports</button>
+      <button class="g-tab" onclick="fg('events')">Events</button>
+      <button class="g-tab" onclick="fg('labs')">Labs</button>
+      <button class="g-tab" onclick="fg('arts')">Arts</button>
+    </div>
+    <div class="gallery-masonry reveal reveal-d1" id="gmason">
+      <p class="g-loading">Loading gallery...</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnDf6xiKCpcJjZeUL1KSH2GOf2poDmrkIrWthM2C3Cnqz1mCZSPIE5cXAByFt6tKtKuIQHOzqQzFL3/pub?gid=510114953&single=true&output=csv";
+  const PROXY = "";
+
+  let allItems = [];
+  let activeFilter = "all";
+
+  function parseCSV(text) {
+    const [headerLine, ...rows] = text.trim().split("\n");
+    const headers = headerLine.split(",").map(h => h.trim().toLowerCase());
+    return rows.map(row => {
+      const cols = row.match(/(".*?"|[^",\n]+)(?=\s*,|\s*$)/g) || [];
+      const obj = {};
+      headers.forEach((h, i) => {
+        obj[h] = (cols[i] || "").replace(/^"|"$/g, "").trim();
+      });
+      return obj;
+    }).filter(r => r.category && r.image_url);
+  }
+
+  function buildItem(row) {
+    const div = document.createElement("div");
+    div.className = "g-item";
+    div.dataset.cat = row.category;
+
+    const bg = document.createElement("div");
+    bg.className = `g-bg g-${row.category}`;
+    bg.style.cssText = "position:relative;overflow:hidden;width:100%;height:100%;";
+
+    // ✅ Actual <img> tag — no emojis
+    const img = document.createElement("img");
+    img.src = row.image_url;
+    img.alt = row.caption || row.category;
+    img.loading = "lazy";
+    img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;";
+
+    // Zoom on hover
+    img.addEventListener("mouseenter", () => img.style.transform = "scale(1.07)");
+    img.addEventListener("mouseleave", () => img.style.transform = "scale(1)");
+
+    // Fallback placeholder if image fails
+    img.onerror = function () {
+      bg.style.cssText += "display:flex;align-items:center;justify-content:center;background:#f0f0f0;";
+      this.replaceWith(Object.assign(document.createElement("span"), {
+        textContent: "No Image",
+        style: "font-size:13px;color:#999;"
+      }));
+    };
+
+    bg.appendChild(img);
+
+    const overlay = document.createElement("div");
+    overlay.className = "g-overlay";
+    overlay.textContent = row.caption || "";
+
+    div.appendChild(bg);
+    div.appendChild(overlay);
+    return div;
+  }
+
+  function renderGallery() {
+    const mason = document.getElementById("gmason");
+    mason.innerHTML = "";
+    const filtered = activeFilter === "all"
+      ? allItems
+      : allItems.filter(r => r.category === activeFilter);
+
+    if (filtered.length === 0) {
+      mason.innerHTML = '<p style="color:#888;text-align:center;width:100%">No photos in this category yet.</p>';
+      return;
+    }
+    filtered.forEach(row => mason.appendChild(buildItem(row)));
+  }
+
+  function fg(cat) {
+    activeFilter = cat;
+    document.querySelectorAll(".g-tab").forEach(btn => btn.classList.remove("active"));
+    event.currentTarget.classList.add("active");
+    renderGallery();
+  }
+
+  async function loadGallery() {
+    const mason = document.getElementById("gmason");
+    try {
+     const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+      if (!res.ok) throw new Error("Fetch failed");
+      const text = await res.text();
+      allItems = parseCSV(text);
+      renderGallery();
+    } catch (err) {
+      console.error("Gallery load error:", err);
+      mason.innerHTML = '<p style="color:#888;text-align:center;width:100%">Could not load gallery. Check your sheet URL.</p>';
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", loadGallery);
+</script>
+
+<!-- ═══ BLOG ═══ -->
+<!-- ═══ BLOG ═══ -->
+<section id="blog">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <span class="sec-eye">News & Stories</span>
+      <h2 class="sec-title">From Our Blog</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="blog-slider-wrap" id="blog-slider-wrap">
+      <button class="blog-arrow blog-arrow--prev" id="blog-prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div style="overflow:hidden;">
+        <div class="blog-grid" id="blog-grid">
+          <p class="b-loading" style="color:#888;padding:2rem;">Loading posts...</p>
+        </div>
+      </div>
+      <button class="blog-arrow blog-arrow--next" id="blog-next" aria-label="Next">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="blog-dots" id="blog-dots"></div>
+  </div>
+</section>
+
+<script>
+  const BLOG_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnDf6xiKCpcJjZeUL1KSH2GOf2poDmrkIrWthM2C3Cnqz1mCZSPIE5cXAByFt6tKtKuIQHOzqQzFL3/pub?gid=1205127902&single=true&output=csv";
+
+  const TAG_COLORS = {
+    academic:    { bg: "#e8f0fe", color: "#1a56db" },
+    sports:      { bg: "#fef3c7", color: "#b45309" },
+    environment: { bg: "#d1fae5", color: "#065f46" },
+    events:      { bg: "#fce7f3", color: "#9d174d" },
+    arts:        { bg: "#ede9fe", color: "#5b21b6" },
+    default:     { bg: "#f1f5f9", color: "#475569" },
+  };
+
+  let blogCurrent = 0;
+  let blogPerView = 3;
+  let blogTotal = 0;
+
+  function getPerView() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
+
+  function parseBlogCSV(text) {
+    const [headerLine, ...rows] = text.trim().split("\n");
+    const headers = headerLine.split(",").map(h => h.trim().toLowerCase());
+    return rows.map(row => {
+      const cols = row.match(/(".*?"|[^",\n]+)(?=\s*,|\s*$)/g) || [];
+      const obj = {};
+      headers.forEach((h, i) => {
+        obj[h] = (cols[i] || "").replace(/^"|"$/g, "").trim();
+      });
+      return obj;
+    }).filter(r => r.title);
+  }
+
+  function buildBlogCard(post, index) {
+    const tagKey = (post.tag || "default").toLowerCase();
+    const tagStyle = TAG_COLORS[tagKey] || TAG_COLORS.default;
+    const card = document.createElement("div");
+    card.className = "blog-card";
+
+    const readMore = post.link
+      ? `<a href="${post.link}" class="bc-read" target="_blank">Read More</a>`
+      : `<span class="bc-read bc-read--disabled">link unavailable</span>`;
+
+    card.innerHTML = `
+      <span class="bc-index">${String(index + 1).padStart(2, '0')}</span>
+      <div class="bc-img-wrap">
+        <img src="${post.image_url || ''}" alt="${post.title || ''}" class="bc-img-real" loading="lazy"
+          onerror="this.parentNode.classList.add('bc-img-error');this.remove();">
+      </div>
+      <div class="bc-body">
+        <span class="bc-tag" style="background:${tagStyle.bg};color:${tagStyle.color};">${post.tag || "General"}</span>
+        <h3>${post.title || ""}</h3>
+        <p>${post.description || ""}</p>
+        <div class="bc-meta">
+          <span>${post.date || ""}</span>
+          ${readMore}
+        </div>
+      </div>
+    `;
+    return card;
+  }
+
+  function slideBlog(index) {
+    blogPerView = getPerView();
+    const maxIndex = Math.max(0, blogTotal - blogPerView);
+    blogCurrent = Math.max(0, Math.min(index, maxIndex));
+
+    const grid = document.getElementById("blog-grid");
+    const cardWidth = grid.children[0]?.offsetWidth || 0;
+    const gap = 28;
+    grid.style.transform = `translateX(-${blogCurrent * (cardWidth + gap)}px)`;
+
+    // update arrows
+    document.getElementById("blog-prev").disabled = blogCurrent === 0;
+    document.getElementById("blog-next").disabled = blogCurrent >= maxIndex;
+
+    // update dots
+    document.querySelectorAll(".blog-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === blogCurrent);
+    });
+  }
+
+  function buildDots(total) {
+    blogPerView = getPerView();
+    const dotsWrap = document.getElementById("blog-dots");
+    dotsWrap.innerHTML = "";
+    const dotCount = Math.max(1, total - blogPerView + 1);
+
+    // only show dots if more than perView posts
+    if (total <= blogPerView) { dotsWrap.style.display = "none"; return; }
+
+    for (let i = 0; i < dotCount; i++) {
+      const dot = document.createElement("button");
+      dot.className = "blog-dot" + (i === 0 ? " active" : "");
+      dot.addEventListener("click", () => slideBlog(i));
+      dotsWrap.appendChild(dot);
+    }
+  }
+
+  async function loadBlog() {
+    const grid = document.getElementById("blog-grid");
+    const wrap = document.getElementById("blog-slider-wrap");
+
+    const urls = [
+      BLOG_SHEET_URL,
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(BLOG_SHEET_URL),
+      "https://corsproxy.io/?" + encodeURIComponent(BLOG_SHEET_URL),
+    ];
+
+    for (const url of urls) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const text = await res.text();
+        if (!text.includes(",")) continue;
+        const posts = parseBlogCSV(text);
+        grid.innerHTML = "";
+        blogTotal = posts.length;
+
+        if (posts.length === 0) {
+          grid.innerHTML = '<p style="color:#888;padding:2rem;">No posts found.</p>';
+          return;
+        }
+
+        posts.forEach((post, i) => grid.appendChild(buildBlogCard(post, i)));
+
+        // force visible
+        grid.querySelectorAll(".blog-card").forEach(c => {
+          c.style.opacity = "1";
+          c.style.visibility = "visible";
+        });
+
+        // hide arrows if 3 or fewer posts
+        if (posts.length <= 3) {
+          document.getElementById("blog-prev").style.display = "none";
+          document.getElementById("blog-next").style.display = "none";
+        } else {
+          buildDots(posts.length);
+          document.getElementById("blog-prev").addEventListener("click", () => slideBlog(blogCurrent - 1));
+          document.getElementById("blog-next").addEventListener("click", () => slideBlog(blogCurrent + 1));
+          slideBlog(0);
+
+          // auto-slide every 5s
+          setInterval(() => {
+            const maxIndex = Math.max(0, blogTotal - getPerView());
+            slideBlog(blogCurrent >= maxIndex ? 0 : blogCurrent + 1);
+          }, 5000);
+        }
+
+        // recalc on resize
+        window.addEventListener("resize", () => slideBlog(blogCurrent));
+        return;
+      } catch (err) {
+        continue;
+      }
+    }
+
+    grid.innerHTML = '<p style="color:#888;padding:2rem;">Could not load blog posts.</p>';
+  }
+
+  document.addEventListener("DOMContentLoaded", loadBlog);
+</script>
+
+
+
+<!-- ═══ SCHOOL CALENDAR ═══ -->
+
+<!-- ═══ SCHOOL CALENDAR ═══ -->
+<section id="calWrap">
+  <div id="calApp">
+    <div class="header">
+      <div class="title">Dreamland Academy</div>
+      <div class="sub">School Calendar</div>
+    </div>
+    <div class="nav">
+      <button id="prevBtn">&#9664;</button>
+      <div class="month" id="month"></div>
+      <button id="nextBtn">&#9654;</button>
+    </div>
+    <div class="days">
+      <div>Su</div><div>Mo</div><div>Tu</div>
+      <div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+#calWrap{width:100%;display:flex;justify-content:center;align-items:center;padding:40px 10px;box-sizing:border-box;}
+#calApp{width:520px;background:#fff;border:1px solid #c8e6c9;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+#calApp .header{background:#1b5e20;color:#fff;text-align:center;padding:10px;}
+#calApp .header .title{font-size:16px;font-weight:700;}
+#calApp .header .sub{font-size:11px;color:#a5d6a7;}
+#calApp .nav{display:flex;justify-content:space-between;align-items:center;background:#2e7d32;padding:8px;color:#fff;}
+#calApp .nav button{background:rgba(255,255,255,.2);border:none;color:#fff;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:13px;}
+#calApp .nav button:hover{background:rgba(255,255,255,.35);}
+#calApp .month{font-size:13px;font-weight:600;}
+#calApp .days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10px;padding:6px 0;color:#666;}
+#calApp .days div:last-child{color:#c0392b;font-weight:700;}
+#calApp .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:6px;}
+#calApp .cell{width:100%;aspect-ratio:1;display:flex;justify-content:center;align-items:center;border-radius:50%;font-size:12px;cursor:pointer;transition:.2s;}
+#calApp .cell:hover{background:#e8f5e9;}
+#calApp .sat{color:#c0392b;font-weight:600;}
+#calApp .today-cell{background:#2e7d32 !important;color:#fff !important;font-weight:bold;}
+#calApp .sel{outline:2px solid #1b5e20;}
+@media(max-width:400px){#calApp{width:95%;}}
+</style>
+
+
+<!-- ═══ NOTICES ═══ -->
+<section id="notices">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <span class="sec-eye">Official Updates</span>
+      <h2 class="sec-title">Notices & Announcements</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="notices-layout">
+      <div class="reveal" id="notices-list">
+  <p style="color:#aaa;font-size:13px;padding:1rem;">Loading notices...</p>
+</div>
+      <div class="reveal reveal-d1">
+     <div class="sidebar-card">
+  <h4>Upcoming Events</h4>
+  <div id="upcoming-events-list">
+    <p style="color:#aaa;font-size:12px;">Loading events...</p>
+  </div>
+</div>
+        <div class="sidebar-card">
+          <h4>Quick Links</h4>
+          <a href="#admission" class="qlink">📝 Apply for Admission</a>
+          <a href="#contact" class="qlink">📬 Contact Admissions Office</a>
+          <a href="#grades" class="qlink">🎓 View Classes Offered</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnDf6xiKCpcJjZeUL1KSH2GOf2poDmrkIrWthM2C3Cnqz1mCZSPIE5cXAByFt6tKtKuIQHOzqQzFL3/pub?gid=1782596289&single=true&output=csv";
+
+  const months=["Baishakh","Jestha","Ashadh","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
+  const data=[
+    {d:31,s:2},{d:32,s:5},{d:31,s:2},{d:32,s:6},
+    {d:31,s:3},{d:30,s:6},{d:30,s:1},{d:29,s:3},
+    {d:30,s:4},{d:29,s:6},{d:30,s:0},{d:30,s:2}
+  ];
+
+  /* ── dynamic Nepali today ── */
+  function getNepaliToday(){
+    // Anchor: 2082 Chaitra 27 = April 10, 2026 (Gregorian)
+    const ANCHOR_G  = new Date(2026, 3, 10);
+    const ANCHOR_NP = { y:2082, m:11, d:27 };
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    ANCHOR_G.setHours(0,0,0,0);
+
+    let diffDays = Math.round((today - ANCHOR_G) / 86400000);
+    let { y, m, d } = ANCHOR_NP;
+
+    while(diffDays > 0){
+      const daysLeft = data[m].d - d;
+      if(diffDays <= daysLeft){ d += diffDays; diffDays = 0; }
+      else { diffDays -= daysLeft + 1; d = 1; m++; if(m > 11){ m = 0; y++; } }
+    }
+    while(diffDays < 0){
+      diffDays++;
+      d--;
+      if(d < 1){ m--; if(m < 0){ m = 11; y--; } d = data[m].d; }
+    }
+    return { y, m, d };
+  }
+
+  const { y: TODAY_Y, m: TODAY_M, d: TODAY_D } = getNepaliToday();
+
+  /* ── helper: is a date in the past ── */
+  function isPast(y, m, d){
+    if(y < TODAY_Y) return true;
+    if(y === TODAY_Y && m < TODAY_M) return true;
+    if(y === TODAY_Y && m === TODAY_M && d < TODAY_D) return true;
+    return false;
+  }
+
+  let curY = TODAY_Y, curM = TODAY_M;
+  let sel = null, tooltip = null;
+  let EVENTS = {};
+
+  /* ── fetch & parse sheet ── */
+  function loadEvents(){
+    return fetch(SHEET_CSV)
+      .then(r => r.text())
+      .then(text => {
+        const rows = text.trim().split("\n").slice(1);
+        rows.forEach(row => {
+          const cols = row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || row.split(",");
+          const [year, month, day, title, color, icon] = cols.map(s =>
+            s ? s.trim().replace(/^"|"$/g, "") : ""
+          );
+          if(!year || !month || !day) return;
+          const monthIndex = parseInt(month) - 1;
+          const key = `${year}-${monthIndex}-${day}`;
+          if(!EVENTS[key]) EVENTS[key] = [];
+          EVENTS[key].push({
+            title: title || "Event",
+            color: color || "#1b5e20",
+            icon:  icon  || "📌"
+          });
+        });
+      })
+      .catch(() => {
+        console.warn("Calendar: could not load events from Google Sheet.");
+      });
+  }
+
+//notices sheet URL (replace with your own)
+
+  const NOTICES_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnDf6xiKCpcJjZeUL1KSH2GOf2poDmrkIrWthM2C3Cnqz1mCZSPIE5cXAByFt6tKtKuIQHOzqQzFL3/pub?gid=11477605&single=true&output=csv";
+
+const BADGE_MAP = {
+  urgent:  { cls: "nb-urgent",  label: "🔴 Urgent" },
+  info:    { cls: "nb-info",    label: "🟢 Info"   },
+  general: { cls: "nb-general", label: "🔵 Event"  },
+};
+
+function loadNotices(){
+  return fetch(NOTICES_CSV)
+    .then(r => r.text())
+    .then(text => {
+      const container = document.getElementById("notices-list");
+      if(!container) return;
+
+      const rows = text.trim().split("\n").slice(1);
+      if(!rows.length){ container.innerHTML = ""; return; }
+
+      container.innerHTML = rows.map(row => {
+        const cols = row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || row.split(",");
+        const [day, month_short, badge, title, body] = cols.map(s =>
+          s ? s.trim().replace(/^"|"$/g, "") : ""
+        );
+        if(!title) return "";
+        const b = BADGE_MAP[badge] || BADGE_MAP.info;
+        return `
+          <div class="notice-card">
+            <div class="ndate">
+              <span class="d">${day}</span>
+              <span class="m">${month_short}</span>
+            </div>
+            <div class="nbody">
+              <span class="nbadge ${b.cls}">${b.label}</span>
+              <h4>${title}</h4>
+              <p>${body}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    })
+    .catch(() => {
+      console.warn("Notices: could not load from Google Sheet.");
+    });
+}
+  /* ── tooltip ── */
+  function showTooltip(cell, dayEvents){
+    removeTooltip();
+    const box = document.createElement("div");
+    box.id = "cal-tooltip";
+    box.style.cssText = `
+      position:absolute;z-index:999;bottom:110%;left:50%;transform:translateX(-50%);
+      background:#1b5e20;color:#fff;border-radius:8px;padding:6px 10px;
+      font-size:11px;white-space:nowrap;pointer-events:none;
+      box-shadow:0 4px 12px rgba(0,0,0,.25);
+    `;
+    box.innerHTML = dayEvents.map(e => `${e.icon} ${e.title}`).join("<br>");
+    cell.style.position = "relative";
+    cell.appendChild(box);
+    tooltip = box;
+  }
+  function removeTooltip(){
+    if(tooltip){ tooltip.remove(); tooltip = null; }
+  }
+
+  /* ── render calendar ── */
+  function render(){
+    const g   = document.getElementById("grid");
+    const lbl = document.getElementById("month");
+    g.innerHTML = "";
+    lbl.textContent = months[curM] + " " + curY;
+    const md = data[curM];
+
+    for(let i = 0; i < md.s; i++) g.innerHTML += "<div></div>";
+
+    for(let i = 1; i <= md.d; i++){
+      const colIndex  = (md.s + i - 1) % 7;
+      const key       = `${curY}-${curM}-${i}`;
+      const dayEvents = EVENTS[key] || [];
+      const past      = isPast(curY, curM, i);
+
+      const cell = document.createElement("div");
+      cell.className = "cell" + (colIndex === 6 ? " sat" : "");
+      cell.style.cssText = "position:relative;flex-direction:column;gap:1px;";
+
+      /* past days — dimmed & smaller */
+      if(past){
+        cell.style.opacity   = "0.35";
+        cell.style.transform = "scale(0.82)";
+        cell.style.cursor    = "default";
+      }
+
+      const num = document.createElement("span");
+      num.textContent = i;
+      cell.appendChild(num);
+
+      /* today highlight */
+      if(i === TODAY_D && curM === TODAY_M && curY === TODAY_Y)
+        cell.classList.add("today-cell");
+
+      /* event dots */
+      if(dayEvents.length){
+        const dotRow = document.createElement("div");
+        dotRow.style.cssText = "display:flex;gap:2px;justify-content:center;margin-top:1px;";
+        dayEvents.forEach(ev => {
+          const dot = document.createElement("span");
+          /* past event dots also dimmed */
+          const dotColor = past ? "#aaa" : ev.color;
+          dot.style.cssText = `width:5px;height:5px;border-radius:50%;background:${dotColor};display:block;flex-shrink:0;`;
+          dotRow.appendChild(dot);
+        });
+        cell.appendChild(dotRow);
+        if(!past){
+          cell.addEventListener("mouseenter", () => showTooltip(cell, dayEvents));
+          cell.addEventListener("mouseleave", removeTooltip);
+        }
+      }
+
+      cell.onclick = () => {
+        if(past) return; // no select on past days
+        if(sel) sel.classList.remove("sel");
+        sel = cell; cell.classList.add("sel");
+      };
+
+      g.appendChild(cell);
+    }
+  }
+
+  /* ── render upcoming sidebar ── */
+  function renderUpcoming(){
+    const container = document.getElementById("upcoming-events-list");
+    if(!container) return;
+
+    const all = [];
+    Object.keys(EVENTS).forEach(key => {
+      const [y, m, d] = key.split("-").map(Number);
+      EVENTS[key].forEach(ev => all.push({ y, m, d, ...ev }));
+    });
+
+    all.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d);
+
+    /* only today and future */
+    const top5 = all.filter(ev => !isPast(ev.y, ev.m, ev.d)).slice(0, 5);
+
+    if(!top5.length){
+      container.innerHTML = '<p style="color:#aaa;font-size:12px;">No upcoming events.</p>';
+      return;
+    }
+
+    container.innerHTML = top5.map(ev => `
+      <div class="ev-item">
+        <div class="ev-dot" style="background:${ev.color};flex-shrink:0;"></div>
+        <p><strong>${ev.icon} ${ev.title}</strong>${months[ev.m]} ${ev.d}, ${ev.y}</p>
+      </div>
+    `).join("");
+  }
+
+  /* ── nav ── */
+  document.getElementById("nextBtn").onclick = function(){
+    curM = curM===11 ? 0 : curM+1;
+    if(curM===0) curY++;
+    render();
+  };
+  document.getElementById("prevBtn").onclick = function(){
+    curM = curM===0 ? 11 : curM-1;
+    if(curM===11) curY--;
+    render();
+  };
+
+  /* ── boot ── */
+  loadEvents().then(() => {
+    render();
+    renderUpcoming();
+  });
+loadNotices(); // notices load independently
+})();
+</script>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <span class="sec-eye">We're Here For You</span>
+      <h2 class="sec-title">Get In Touch</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="cinfo-item"><div class="cicon">📍</div><div><h4>Address</h4><p>Bandipur Road, Tanahun District<br>Gandaki Province, Nepal</p></div></div>
+        <div class="cinfo-item"><div class="cicon">📞</div><div><h4>Phone</h4><p>+977-9815173132</p></div></div>
+        <div class="cinfo-item"><div class="cicon">📧</div><div><h4>Email</h4><p>tanahundreamland216@gmail.com</p></div></div>
+        <div class="cinfo-item"><div class="cicon">⏰</div><div><h4>Office Hours</h4><p>Sunday – Friday: 10 AM – 4 PM</p></div></div>
+        <div class="cinfo-item">
+          <div class="cicon">🌐</div>
+          <div><h4>Follow Us</h4>
+            <div style="display:flex;gap:10px;margin-top:10px;">
+              <a href="https://www.facebook.com/Tanahundreamlandacademy" class="fsoc" style="background:var(--g400);color:white;">f</a>
+        
+            </div>
+          </div>
+        </div>
+      </div>
+   <div class="reveal reveal-d1">
+  <div class="contact-form-card">
+    <h3>Send Us a Message</h3>
+    <div id="cf-success" style="display:none;text-align:center;padding:40px 20px;">
+      <div style="font-size:48px;margin-bottom:12px;">✅</div>
+      <h4 style="color:#1a6b3c;margin:0 0 8px;">Message Sent!</h4>
+      <p style="color:#64748b;font-size:0.9rem;">We'll reply within 24 hours.</p>
+      <button onclick="resetForm()" style="margin-top:16px;padding:10px 24px;background:#1a6b3c;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem;">Send Another →</button>
+    </div>
+    <div id="cf-form">
+      <div class="cf-row">
+        <div class="fg">
+          <label>Your Name</label>
+          <input type="text" id="cf-name" placeholder="Full name">
+          <span class="cf-err" id="err-name"></span>
+        </div>
+        <div class="fg">
+          <label>Phone</label>
+          <input type="tel" id="cf-phone" placeholder="+977 98XXXXXXXX">
+          <span class="cf-err" id="err-phone"></span>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" id="cf-email" placeholder="your@email.com">
+        <span class="cf-err" id="err-email"></span>
+      </div>
+      <div class="fg">
+        <label>Subject</label>
+        <select id="cf-subject">
+          <option>Admission Inquiry</option>
+          <option>Fee Structure</option>
+          <option>General Query</option>
+        
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Message</label>
+        <textarea id="cf-message" placeholder="Write your message..." style="min-height:100px;"></textarea>
+        <span class="cf-err" id="err-message"></span>
+      </div>
+     <button class="cfbtn" id="cf-submit" onclick="submitContact()">
+  Send Message →
+</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ✅ Paste your Apps Script deployment URL here
+  const contact_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydm00szZt_z43C7Fy88RR5VBFktoBotVT-NKxC4DSdWKHVuhudsVXMoa42qkG5nj51/exec";
+
+  function validateForm() {
+    let valid = true;
+    const fields = [
+      { id: "cf-name",    err: "err-name",    msg: "Name is required" },
+      { id: "cf-phone",   err: "err-phone",   msg: "Phone is required" },
+      { id: "cf-email",   err: "err-email",   msg: "Valid email is required" },
+      { id: "cf-message", err: "err-message", msg: "Message is required" },
+    ];
+    fields.forEach(f => {
+      const val = document.getElementById(f.id).value.trim();
+      const errEl = document.getElementById(f.err);
+      if (!val) {
+        errEl.textContent = f.msg;
+        valid = false;
+      } else {
+        errEl.textContent = "";
+      }
+    });
+    // email format check
+    const email = document.getElementById("cf-email").value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById("err-email").textContent = "Enter a valid email address";
+      valid = false;
+    }
+    return valid;
+  }
+
+// Contact form function
+async function submitContact() {
+  if (!validateForm()) return;
+
+  const btn = document.getElementById("cf-submit");
+  btn.textContent = "Sending...";
+  btn.disabled = true;
+  btn.style.opacity = "0.7";
+
+  // ✅ Use FormData instead of JSON — works better with no-cors
+  const formData = new FormData();
+  formData.append("name",    document.getElementById("cf-name").value.trim());
+  formData.append("phone",   document.getElementById("cf-phone").value.trim());
+  formData.append("email",   document.getElementById("cf-email").value.trim());
+  formData.append("subject", document.getElementById("cf-subject").value);
+  formData.append("message", document.getElementById("cf-message").value.trim());
+
+  try {
+    await fetch(contact_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData,   // ✅ FormData, not JSON
+    });
+    document.getElementById("cf-form").style.display = "none";
+    document.getElementById("cf-success").style.display = "block";
+  } catch (err) {
+    alert("Something went wrong. Please try again.");
+    btn.textContent = "Send Message →";
+    btn.disabled = false;
+    btn.style.opacity = "1";
+  }
+}
+
+  function resetForm() {
+    document.getElementById("cf-form").style.display = "block";
+    document.getElementById("cf-success").style.display = "none";
+    document.getElementById("cf-name").value = "";
+    document.getElementById("cf-phone").value = "";
+    document.getElementById("cf-email").value = "";
+    document.getElementById("cf-message").value = "";
+    document.getElementById("cf-subject").selectedIndex = 0;
+    const btn = document.getElementById("cf-submit");
+    btn.textContent = "Send Message →";
+    btn.disabled = false;
+    btn.style.opacity = "1";
+  }
+</script>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAP ═══ -->
+<div id="map">
+  <div class="map-header-bar">
+    <h2>Find Tanahun Dreamland Academy</h2>
+    <p>📍 Bandipur Road, Tanahun District, Gandaki Province, Nepal</p>
+  </div>
+  <div class="map-rel">
+    <div class="map-pin-label">📍 Tanahun Dreamland Academy</div>
+    <iframe id="map-frame"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4065.044152516689!2d84.35807543007473!3d27.977708818489653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399505e6c188af27%3A0x20ce07d15e3ddde4!2sTanahun%20Dreamland%20Academy%2C%20Chhirkane!5e0!3m2!1sen!2snp!4v1775892980537!5m2!1sen!2snp"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+   
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a href="#home" class="logo" style="margin-bottom:.5rem;">
+          <div class="logo-mark"><span class="logo-leaf"><img src="logo.jpg" alt="Logo"></span></div>
+          <div class="logo-text-wrap">
+            <div class="foot-logo-name">Tanahun Dreamland Academy</div>
+            <div class="logo-tagline" style="color:var(--g400);">Nurturing Tomorrow's Nepal</div>
+          </div>
+        </a>
+        <p>Nurturing young minds from Nursery to Grade 7 with love, learning, and the values of Nepal's culture — since 2063 B.S, in the heart of Tanahun.</p>
+        <div class="foot-social">
+          <a href="https://www.facebook.com/Tanahundreamlandacademy" class="fsoc">f</a>
+         
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Quick Links</h5>
+        <a href="#home">Home</a><a href="#about">About Us</a>
+        <a href="#grades">Our Grades</a><a href="#admission">Admission</a>
+        <a href="#gallery">Gallery</a><a href="#blog">Blog</a>
+        <a href="#notices">Notices</a><a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Classes</h5>
+        <a href="#">Nursery</a><a href="#">LKG & UKG</a>
+        <a href="#">Grade 1 & 2</a><a href="#">Grade 3 & 4</a>
+        <a href="#">Grade 5 & 6</a><a href="#">Grade 7</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="#">📍 Tanahun, Gandaki Province</a>
+        <a href="#">📞 +977-9815173132</a>
+        <a href="#">📧 tanahundreamland216@gmail.com</a>
+        <a href="#">⏰ Sun–Fri: 10AM–4PM</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2083 Tanahun Dreamland Academy. All rights reserved.</span>
+      <span style="color:var(--g500);">Nurturing Tomorrow's Nepal 🌿</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Custom cursor ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  ring.style.left = e.clientX + 'px';
+  ring.style.top = e.clientY + 'px';
+});
+
+// ── Nav scroll ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 30);
+  const ids = ['home','about','grades','admission','shops','gallery','blog','notices','contact','map'];
+  let cur = 'home';
+  ids.forEach(id => { const el = document.getElementById(id); if(el && window.scrollY >= el.offsetTop - 100) cur = id; });
+  document.querySelectorAll('.nav-links > li > a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+});
+
+// ── Mobile menu ──
+function toggleMenu() {
+  document.getElementById('hbg').classList.toggle('open');
+  document.getElementById('mmenu').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mmenu').classList.contains('open') ? 'hidden' : '';
+}
+function cm() {
+  document.getElementById('hbg').classList.remove('open');
+  document.getElementById('mmenu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Gallery filter ──
+const catMap = {all:'All',school:'school',sports:'Sports',events:'Events',labs:'Labs',arts:'Arts'};
+function fg(cat) {
+  document.querySelectorAll('.g-tab').forEach(t => t.classList.toggle('active', t.textContent.trim() === (catMap[cat]||'All')));
+  document.querySelectorAll('.g-item').forEach(i => i.style.display = (cat==='all'||i.dataset.cat===cat)?'':'none');
+  const el = document.getElementById('gallery');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── Scroll reveal ──
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); cm(); }
+  });
+});
+
+// ── ADMISSION FORM → Google Sheets ──
+// HOW TO CONNECT TO GOOGLE SHEETS:
+// 1. Create a Google Sheet with columns:
+//    Timestamp | First Name | Last Name | Grade | Date of Birth | Guardian | Phone | Email | Address | Previous School | Message
+// 2. In Google Sheets → Extensions → Apps Script
+// 3. Paste this Apps Script code and deploy as Web App (Anyone can access):
+//
+//    function doPost(e) {
+//      const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+//      const data = JSON.parse(e.postData.contents);
+//      sheet.appendRow([
+//        new Date(), data.firstName, data.lastName, data.grade, data.dob,
+//        data.guardian, data.phone, data.email, data.address, data.prevSchool, data.message
+//      ]);
+//      return ContentService.createTextOutput(JSON.stringify({result:'success'}))
+//        .setMimeType(ContentService.MimeType.JSON);
+//    }
+//
+// 4. Copy the deployed Web App URL and paste it below as SHEET_URL:
+
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbznHEaV0YjqPV3HIG86tseoqj3N7yPwz_E7Jjo8lbY1KZxacaICvec0k7Al-Ule3tTJfQ/exec';
+
+async function submitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btnText');
+  const form = document.getElementById('admForm');
+  
+  btn.disabled = true;
+  btnText.innerHTML = '⏳ Submitting...';
+
+  const data = {
+    firstName:   form.firstName.value,
+    lastName:    form.lastName.value,
+    grade:       form.grade.value,
+    dob:         form.dob.value,
+    guardian:    form.guardian.value,
+    phone:       form.phone.value,
+    email:       form.email.value,
+    address:     form.address.value,
+    prevSchool:  form.prevSchool.value,
+    message:     form.message.value,
+  };
+
+  // If URL is set, post to Google Sheets
+  if(SHEET_URL && SHEET_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+    try {
+      await fetch(SHEET_URL, {
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(data)
+      });
+    } catch(err) { console.warn('Sheet post error:', err); }
+  }
+
+  // Simulate short delay for UX
+  await new Promise(r => setTimeout(r, 800));
+  
+  // Show success state
+  document.getElementById('formBody').style.display = 'none';
+  const s = document.getElementById('successState');
+  s.style.display = 'flex';
+}
+
+
+
+
+
+
+// Load marquee from Google Sheet
+const MARQUEE_URL = 'https://script.google.com/macros/s/AKfycbxbEhpq0-RjTGtVtoVhCjXZUvbVF4-H19upbthjuBPEbZv7RXL3P1rpcLQIyW24R9ShPg/exec';
+
+async function loadMarquee() {
+  try {
+    const res = await fetch(MARQUEE_URL);
+    const data = await res.json();
+    
+    if (data.items && data.items.length > 0) {
+      // Duplicate items for seamless loop
+      const all = [...data.items, ...data.items];
+      const html = all.map(item => 
+        `<span class="marquee-item"><span class="marquee-dot"></span> ${item}</span>`
+      ).join('');
+      
+      document.getElementById('marquee').innerHTML = html;
+    }
+  } catch(err) {
+    console.warn('Marquee load failed:', err);
+  }
+}
+
+loadMarquee();
+
+
+//school image from Google Sheet
+
+async function loadSchoolImage() {
+  try {
+    const res = await fetch('https://script.google.com/macros/s/AKfycbxuBgnxsMvNn0AFgb7i2M1mw4bk3iM-qVlnRPg-bTHDmTjop4CS-EN4zKGUpokEXqDhOg/exec');
+    const data = await res.json();
+    if(data.settings && data.settings.school_image) {
+      document.getElementById('schoolImage').src = data.settings.school_image;
+    }
+  } catch(err) {
+    console.warn('Image load failed:', err);
+  }
+}
+
+loadSchoolImage();
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "Tanahun Dreamland Academy",
+  "short_name": "Dreamland",
+  "description": "Official school app — Nursery to Grade 7",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#052e16",
+  "theme_color": "#16a34a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "education"
+  ],
+  "lang": "en"
+}
